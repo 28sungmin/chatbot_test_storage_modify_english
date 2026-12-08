@@ -63,19 +63,33 @@ except Exception as e:
 # 각 가이드라인별 .index와 .pkl 파일 설정
 #-----------------------------------
 # 3권
-IDX_FILE_3        = "data/eng_book3_faiss_chunk_251016.index"
-META_FILE_3       = "data/eng_book3_meta_chunk_251016.pkl"
-SECTION_IDX_FILE_3 = "data/eng_book3_faiss_section_keywords_251016.index"
-SECTION_META_FILE_3 = "data/eng_book3_meta_section_keywords_251016.pkl"
-PAGE_IDX_FILE_3 = "data/eng_book3_faiss_page_251016.index"
-PAGE_META_FILE_3 = "data/eng_book3_meta_page_251016.pkl"
+IDX_FILE_3        = "data/eng_book3_faiss_chunk_261208.index"
+META_FILE_3       = "data/eng_book3_meta_chunk_261208.pkl"
+SECTION_IDX_FILE_3 = "data/eng_book3_faiss_section_keywords_261208.index"
+SECTION_META_FILE_3 = "data/eng_book3_meta_section_keywords_261208.pkl"
+PAGE_IDX_FILE_3 = "data/eng_book3_faiss_page_261208.index"
+PAGE_META_FILE_3 = "data/eng_book3_meta_page_261208.pkl"
 # 4권
-IDX_FILE_4        = "data/eng_book4_faiss_chunk_251016.index"
-META_FILE_4       = "data/eng_book4_meta_chunk_251016.pkl"
-SECTION_IDX_FILE_4 = "data/eng_book4_faiss_section_keywords_251016.index"
-SECTION_META_FILE_4 = "data/eng_book4_meta_section_keywords_251016.pkl"
-PAGE_IDX_FILE_4 = "data/eng_book4_faiss_page_251016.index"
-PAGE_META_FILE_4 = "data/eng_book4_meta_page_251016.pkl"
+IDX_FILE_4        = "data/eng_book4_faiss_chunk_261208.index"
+META_FILE_4       = "data/eng_book4_meta_chunk_261208.pkl"
+SECTION_IDX_FILE_4 = "data/eng_book4_faiss_section_keywords_261208.index"
+SECTION_META_FILE_4 = "data/eng_book4_meta_section_keywords_261208.pkl"
+PAGE_IDX_FILE_4 = "data/eng_book4_faiss_page_261208.index"
+PAGE_META_FILE_4 = "data/eng_book4_meta_page_261208.pkl"
+# 5권
+IDX_FILE_5        = "data/eng_book5_faiss_chunk_261208.index"
+META_FILE_5       = "data/eng_book5_meta_chunk_261208.pkl"
+SECTION_IDX_FILE_5 = "data/eng_book5_faiss_section_keywords_261208.index"
+SECTION_META_FILE_5 = "data/eng_book5_meta_section_keywords_261208.pkl"
+PAGE_IDX_FILE_5 = "data/eng_book5_faiss_page_261208.index"
+PAGE_META_FILE_5 = "data/eng_book5_meta_page_261208.pkl"
+# 6권
+IDX_FILE_6        = "data/eng_book6_faiss_chunk_261208.index"
+META_FILE_6       = "data/eng_book6_meta_chunk_261208.pkl"
+SECTION_IDX_FILE_6 = "data/eng_book6_faiss_section_keywords_261208.index"
+SECTION_META_FILE_6 = "data/eng_book6_meta_section_keywords_261208.pkl"
+PAGE_IDX_FILE_6 = "data/eng_book6_faiss_page_261208.index"
+PAGE_META_FILE_6 = "data/eng_book6_meta_page_261208.pkl"
 
 with open(PAGE_META_FILE_3, "rb") as f:
     meta_pages_3 = pickle.load(f)
@@ -91,10 +105,31 @@ with open(SECTION_META_FILE_4, "rb") as f:
 with open(META_FILE_4, "rb") as f:
     meta_chunks_4 = pickle.load(f)
 
-PAGE_VOLUME_LIST = [("book3", meta_pages_3), ("book4", meta_pages_4)]
+with open(PAGE_META_FILE_5, "rb") as f:
+    meta_pages_5 = pickle.load(f)
+with open(SECTION_META_FILE_5, "rb") as f:
+    meta_keywords_5 = pickle.load(f)
+with open(META_FILE_5, "rb") as f:
+    meta_chunks_5 = pickle.load(f)
+
+with open(PAGE_META_FILE_6, "rb") as f:
+    meta_pages_6 = pickle.load(f)
+with open(SECTION_META_FILE_6, "rb") as f:
+    meta_keywords_6 = pickle.load(f)
+with open(META_FILE_6, "rb") as f:
+    meta_chunks_6 = pickle.load(f)
+
+PAGE_VOLUME_LIST = [
+    ("book3", meta_pages_3),
+    ("book4", meta_pages_4),
+    ("book5", meta_pages_5),
+    ("book6", meta_pages_6),
+]
 SECTION_VOLUME_LIST = [
     ("book3", meta_keywords_3),
     ("book4", meta_keywords_4),
+    ("book5", meta_keywords_5),
+    ("book6", meta_keywords_6),
 ]
 
 #---------------------
@@ -144,6 +179,16 @@ def build_or_load():
         with open(META_FILE_4, "rb") as f:
             meta_4 = pickle.load(f)
         loaded.append(("book4", index_4, meta_4))
+    if os.path.exists(IDX_FILE_5) and os.path.exists(META_FILE_5):
+        index_5 = faiss.read_index(IDX_FILE_5)
+        with open(META_FILE_5, "rb") as f:
+            meta_5 = pickle.load(f)
+        loaded.append(("book5", index_5, meta_5))
+    if os.path.exists(IDX_FILE_6) and os.path.exists(META_FILE_6):
+        index_6 = faiss.read_index(IDX_FILE_6)
+        with open(META_FILE_6, "rb") as f:
+            meta_6 = pickle.load(f)
+        loaded.append(("book6", index_6, meta_6))
     if not loaded:
         raise FileNotFoundError("인덱스 파일이 존재하지 않습니다.")
     return loaded
